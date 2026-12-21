@@ -16,6 +16,7 @@ class User extends SerializableEntity
     $this->setPermissions(array());
     $this->setRootDirectory('/');
     $this->setExceptionsDirectories(array());
+    $this->setExcludedPath(array());
     $this->setLanguage($CONFIG['lang']);
     $this->setTimeZone($CONFIG['timezone']);
     $this->setIsActive('false');
@@ -72,6 +73,15 @@ class User extends SerializableEntity
   public function setExceptionsDirectories(array $val) : User
   {
     $this->setValue('exceptiondir', $val);
+    return $this;
+  }
+  public function getExcludedPath() : array
+  {
+    return $this->getValue('excludedpath');
+  }
+  public function setExcludedPath(array $val) : User
+  {
+    $this->setValue('excludedpath', $val);
     return $this;
   }
   public function getLanguage() : string

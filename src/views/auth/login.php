@@ -167,7 +167,7 @@ header('Pragma: no-cache');
                   <input type="hidden" id="wantedurl" name="wantedurl" value="<?php $VIEWVARS['wantedurl'] ?>"/>
                   <div class="form-group">
                     <label for="username" class="form-label"><?php $tr->trans('login.username'); ?></label>
-                    <input type="text" class="form-control" id="username" name="username" required autofocus/>
+                    <input type="text" class="form-control" id="username" name="username" required autofocus autocomplete="username"/>
                   </div>
 
                   <div class="form-group">
@@ -181,7 +181,7 @@ header('Pragma: no-cache');
                         &#x1F441; <!-- eye -->
                       </button>
                     </label>
-                    <input type="password" class="form-control" id="password" name="password" required/>
+                    <input type="password" class="form-control" id="password" name="password" required autocomplete="password"/>
                   </div>
 
                   <div class="form-check mt-2 custom-control">
@@ -194,6 +194,7 @@ header('Pragma: no-cache');
                       <?php $tr->trans('login.login') ?>
                     </button>
                   </div>
+
                 </form>
               </div>
             </div>

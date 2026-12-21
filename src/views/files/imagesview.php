@@ -428,7 +428,7 @@ function imgScale(percent)
                 onclick="onShowSlides(<?php echo $i;?>);"
                 title="<?php echo $filesList[$i]->getName();?>"
                 style="display:none; order:<?php echo $i;?>;">
-          <img class="d-block w-100 img-fluid rounded thumbnailContainerImage"
+          <img class="d-block h-100 mx-auto img-fluid rounded thumbnailContainerImage"
              srclazy="<?php echo $fileUrl;?>"/>
         </button>
       <?php endfor;?>

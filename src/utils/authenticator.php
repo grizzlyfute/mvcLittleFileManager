@@ -96,11 +96,19 @@ class Authenticator
     // By session id
     else if (isset($_SESSION[SESSIONNAME]['curuser']))
     {
-      $login = $_SESSION[SESSIONNAME]['curuser']->getLogin();
-      if ($login != null &&
-        isset (self::$users[$login]))
+      $sessionUser = $_SESSION[SESSIONNAME]['curuser'];
+      if ($sessionUser != null)
       {
+        $login = $sessionUser->getLogin();
+      }
+      if ($login != null && isset (self::$users[$login]))
+      {
+        // Check if password has not been modified
         $user = self::$users[$login];
+        if ($user != null && !hash_equals ($user->getPasswordHash(), $sessionUser->getPasswordHash()))
+        {
+          $user = null;
+        }
       }
     }
     // Remember me
@@ -245,5 +253,10 @@ ob_end_flush();
     {
       setcookie('usertoken', '', $expire_ts, '/', '', false, true);
     }
+  }
+
+  public static function destroyOtherUserSession(): void
+  {
+
   }
 }

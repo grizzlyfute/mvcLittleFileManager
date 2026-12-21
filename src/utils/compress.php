@@ -398,7 +398,7 @@ function addExtForArchive (string $archivecmd, string $path): string
   return $path;
 }
 
-function packFiles(array $files, string $dstPath, string $parent, string &$err, int $maxSizeToCompress): bool
+function packFiles(array $files, string $dstPath, string $parent, string &$err, int $maxSizeToCompressMb): bool
 {
   if (empty ($files))
   {
@@ -417,6 +417,7 @@ function packFiles(array $files, string $dstPath, string $parent, string &$err, 
   try
   {
     // check files size
+    $maxSizeToCompress = $maxSizeToCompressMb * 1024 * 1024;
     $sizeToCompress = 0;
     foreach ($files as $file)
     {

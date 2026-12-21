@@ -71,6 +71,7 @@ class FilesController extends BaseController
         if (in_array($entry, $CONFIG['exclude_items'])) continue;
         if (!$CONFIG['show_hidden_files'] && substr($entry, 0, 1) === '.') continue;
 
+        if (!$this->getPermissions()->isGranted(Permission::VIEW, utils_convertSysToPath($CONFIG['rootdirectory'], $syspath . DIRECTORY_SEPARATOR . $entry))) continue;
         $items[] = $entry;
       }
       closedir ($handle);
@@ -327,7 +328,7 @@ class FilesController extends BaseController
       }
       else
       {
-        header('Content-Disposition: inline');
+        header('Content-Disposition: inline; filename="' . basename($syspath) . '"');
       }
       header('Content-Transfer-Encoding: binary');
       header('Connection: Keep-Alive');
@@ -711,7 +712,7 @@ class FilesController extends BaseController
           if (isset ($_REQUEST['compressAction']))
           {
             $dstPath = addExtForArchive($_REQUEST['compressAction'], $dstPath);
-            $ret &= packFiles($srcPathes, $dstPath, $this->getRealPath($parent), $err, $CONFIG['max_size_to_compress']);
+            $ret &= packFiles($srcPathes, $dstPath, $this->getRealPath($parent), $err, $CONFIG['maxsizetocompress_mb']);
           }
           else
           {
@@ -758,7 +759,7 @@ class FilesController extends BaseController
         else
         {
           $tmpZipName = $tmpName . '.zip';
-          $ret &= packFiles($srcPathes, $tmpZipName, $this->getRealPath($parent), $err, $CONFIG['max_size_to_compress']);
+          $ret &= packFiles($srcPathes, $tmpZipName, $this->getRealPath($parent), $err, $CONFIG['maxsizetocompress_mb']);
           // After zipped to warranty uniq name
           unlink($tmpName);
           if ($ret)
@@ -861,6 +862,17 @@ class FilesController extends BaseController
     if (isset($_POST['savedata']))
     {
       $writedata = $_POST['savedata'];
+
+      // Html form submission normalize end of line by \r\n (CRLF). Fix it.
+      if (!isset($_POST['eol']))
+      { }
+      else if ($_POST['eol'] === 'Unix (LF)')
+        $writedata = str_replace(array("\r\n", "\r"), "\n", $writedata);
+      else if ($_POST['eol'] === 'Mac (CR)')
+        $writedata = str_replace(array("\r\n", "\n"), "\r", $writedata);
+      else
+      { } // None, DOS/Windows (CRLF). Do nothing
+
       $fd = fopen($syspath, "w");
       if (!$fd)
       {
@@ -896,11 +908,25 @@ class FilesController extends BaseController
       $content = file_get_contents($syspath);
     }
 
+    // EOL force
+    if ($is_text)
+    {
+      if (strpos($content, "\r\n") !== false)
+        $eol = 'DOS/Windows (CRLF)';
+      else if (strpos($content, "\n") !== false)
+        $eol = 'Unix (LF)';
+      else if (strpos($content, "\r") !== false)
+        $eol = 'Mac (CR)';
+      else
+        $eol = 'None';
+    }
+
     $this->view('files/edit.php', array
     (
       'istext' => $is_text,
       'isnormaleditor' => $isNormalEditor,
       'content' => $content,
+      'eol' => $eol,
       'file' => $file,
     ));
   }
@@ -1143,7 +1169,7 @@ class FilesController extends BaseController
     {
       $temp_file = tempnam($CONFIG['tmppath'], basename($syspath) . '_') . '.zip';
       $err = '';
-      if (!packFiles(array($syspath), $temp_file,  $this->getRealPath($this->getParent($path)), $err, $CONFIG['max_size_to_compress']))
+      if (!packFiles(array($syspath), $temp_file,  $this->getRealPath($this->getParent($path)), $err, $CONFIG['maxsizetocompress_mb']))
       {
         $this->setMessage('Can not pack "' . $path . '" ' . $err . ' ' .
             $this->getDetailedError(), 'error');
@@ -1181,7 +1207,7 @@ class FilesController extends BaseController
       throw new BadRequestException('"' . $path . '" is not a directory');
     }
 
-    $maxSize = $CONFIG['maxuploadsizemb'] * 1024 * 1024;
+    $maxSize = $CONFIG['maxuploadsize_mb'] * 1024 * 1024;
 
     // Upload using url
     if (isset($_REQUEST["uploadurl"]) &&

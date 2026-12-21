@@ -17,14 +17,14 @@ With the *mvcLittleFilesManager* you can
 
 You can not
 - Have cloud or file synchronisation
-- Use remote Api
+- Use remote API
 
-What advantage to use the *mvcLittleFilesManager* ?
+What advantages to use the *mvcLittleFilesManager* ?
 - It is light. No extra lib more than needed
 - It is resource friendly. Fast code. In server side, no framework overload. Code is
   written in pure php
-  In client side, no extra javascript taking resources.
-- It is secured. As possible, the best security practice have been applied
+  In client side, no extra JavaScript taking resources.
+- It is safe, applying the best security practice.
 - Protect life privacy. You choose where your data will be stored. Not sending
   any files in a shadow server thought the world.
 - No database requirement.
@@ -148,7 +148,7 @@ This requiere the *gd* php module.
 # User
 If use authentitication is enabled, users have to login to use the site. This
 can be usefull if you want a read-only user in some directory or have a
-restircted access.
+restricted access.
 If authentication enabled and no user exists, a default user with login
 ***admin*** and password ***admin*** will be created.It  This is not safe, you
 have to change this password as son as possible.
@@ -196,6 +196,11 @@ import files but want to keep you repositery ordered. When create a rw
 repository next to your project and set it into modify exception field.
 The user upload theirs files in this directory. You can check and order then
 avoiding jungle created by the human.
+
+### Exclude directories
+A list of directory what user can not go, comma separated. The list is relative
+to root directory. For instance, "*private,/top/secret*" will exclude any
+directory named `private`, and the `/top/secret path`.
 
 #### Language
 The langage to translate application for this user.

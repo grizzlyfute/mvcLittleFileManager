@@ -65,6 +65,32 @@ class Permission
         {
           $ret = false;
         }
+        else if (!empty($curuser->getExcludedPath()))
+        {
+          $ret = true;
+          foreach ($curuser->getExcludedPath() as $relapath)
+          {
+            // Relative path
+            if (substr($relapath, 0, 1) != '/')
+            {
+              if (strpos($arg, $relapath, 0) !== false)
+              {
+                $ret = false;
+                break;
+              }
+            }
+            // Absolute path
+            else
+            {
+              $relapath = utils_cleanPath($relapath);
+              if (utils_isPathIncludeInto($relapath, $arg))
+              {
+                $ret = false;
+                break;
+              }
+            }
+          }
+        }
         else
         {
           $ret = true;

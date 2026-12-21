@@ -15,14 +15,14 @@ $CONFIG_DEFAULT = array
   'dateformat' => 'Y-m-d h:i:s',
   'lang' => 'en',
   'highlightjs_style' => 'default',
-  'maxuploadsizemb' => 100,
+  'maxuploadsize_mb' => 100,
   'useauth' => false,
   'onlineviewer' => 'none',
   'exclude_items' => array(),
   'show_hidden_files' => true,
   'rememberme_ts' => 180*24*60*60,
   'tmppath' => sys_get_temp_dir(),
-  'max_size_to_compress' => 50000000,
+  'maxsizetocompress_mb' => 500,
   'thumbnail' => false,
 );
 

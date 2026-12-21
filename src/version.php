@@ -19,7 +19,7 @@ A file manager written in php.<br/>
 Main developper: <i>Rémy Malmartel</i></br>
 Initialy forked from TDK File manager</br>
 </p>
-<p><b>Version 1.0.3.0</b></p>
+<p><b>Version 1.0.4.0</b></p>
 <a href="https://github.com/grizzlyfute/mvcLittleFileManager">Github</a>
 </body>
 <footer/>

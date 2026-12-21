@@ -205,6 +205,7 @@ class ConfigurationController extends BaseController
       {
         $user->setPasswordHash(Authenticator::getPasswordHashFormString($pswd1));
       }
+      // Authenticator::logout();
     }
     Authenticator::setEditUser($user);
     return Authenticator::saveUsers();

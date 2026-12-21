@@ -10,15 +10,28 @@ $file_url = '?action=download&p=' . rawurlencode($path);
 //Save file
 function edit_save(e, t)
 {
-  var n = "ace" == t ? editor.getSession().getValue() : document.getElementById("normal-editor").value;
-  if (n)
+  var value = "ace" == t ? editor.getSession().getValue() : document.getElementById("normal-editor").value;
+  if (value)
   {
-    var a = document.createElement("form");
-    a.setAttribute("method", "POST"), a.setAttribute("action", "");
-    var o = document.createElement("textarea");
-    o.setAttribute("type", "textarea"), o.setAttribute("name", "savedata");
-    var c = document.createTextNode(n);
-    o.appendChild(c), a.appendChild(o), document.body.appendChild(a), a.submit()
+    var textarea = document.createElement("textarea");
+    textarea.setAttribute("type", "textarea");
+    textarea.setAttribute("name", "savedata");
+    var textnode = document.createTextNode(value);
+    textarea.appendChild(textnode);
+
+    var eol = document.createElement("input");
+    eol.setAttribute("type", "hidden");
+    eol.setAttribute("name", "eol");
+    eol.setAttribute("value", "<?php echo $VIEWVARS['eol'];?>");
+
+    var form = document.createElement("form");
+    form.setAttribute("method", "POST");
+    form.setAttribute("action", "");
+    form.appendChild(textarea);
+    form.appendChild(eol);
+
+    document.body.appendChild(form);
+    form.submit();
   }
 }
 </script>

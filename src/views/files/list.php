@@ -504,7 +504,7 @@ $(document).ready( function ()
 Dropzone.options.jsFormUploadfile =
 {
   timeout: 900000,
-  maxFilesize: <?php echo $CONFIG['maxuploadsizemb']; ?>,
+  maxFilesize: <?php echo $CONFIG['maxuploadsize_mb']; ?>,
   parallelUploads: 2,
   createImageThumbnails: true,
   init: function ()
